@@ -1,0 +1,74 @@
+{
+  "name": "controle-estoque-chapas",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "install:ci": "node scripts/install-ci.mjs",
+    "dev": "node scripts/run-framework.mjs dev",
+    "build": "node scripts/run-framework.mjs build",
+    "build:local": "next build",
+    "start:local": "set ESTOQUE_CHAPAS_BIND=127.0.0.1&& next start -H 127.0.0.1 -p 3000",
+    "start": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "db:generate": "drizzle-kit generate",
+    "db:setup:local": "node scripts/setup-local-db.mjs",
+    "pg:migracoes": "node scripts/pg/migracoes.mjs",
+    "pg:migrar-dados": "node scripts/pg/migrar-dados.mjs",
+    "pg:auditoria": "node scripts/pg/auditoria-integridade.mjs",
+    "test:pg": "node --import ./testes/resolver-ts.mjs testes/executar-testes.mjs",
+    "test:pg-real": "node --import ./testes/resolver-ts.mjs testes/pg-real.mjs",
+    "test:pg-real-extra": "node --import ./testes/resolver-ts.mjs testes/pg-real-extra.mjs",
+    "test:pg-privilegios": "node --import ./testes/resolver-ts.mjs testes/pg-privilegios.mjs",
+    "test:paridade": "node --import ./testes/resolver-ts.mjs testes/paridade-leitura.mjs",
+    "start:iis": "node scripts/iis/servidor.mjs",
+    "iis:conferir": "node scripts/iis/conferir-configuracao.mjs",
+    "test:auth-iis": "node --import ./testes/resolver-ts.mjs testes/auth-iis-unidade.mjs",
+    "test:auth-iis-e2e": "node --import ./testes/resolver-ts.mjs testes/auth-iis-e2e.mjs",
+    "test:navegador-filtros": "node testes/navegador-filtros.mjs",
+    "test:pg-queda-app": "node --import ./testes/resolver-ts.mjs testes/pg-queda-app.mjs",
+    "test:navegador": "node --import ./testes/resolver-ts.mjs testes/navegador-csrf.mjs",
+    "test:backup": "node --import ./testes/resolver-ts.mjs testes/backup-restauracao.mjs"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.2",
+    "koffi": "3.3.3",
+    "lucide-react": "^1.31.0",
+    "next": "16.4.2",
+    "pg": "8.23.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.37.1",
+    "@cloudflare/workers-types": "4.20260515.1",
+    "@electric-sql/pglite": "0.5.8",
+    "@electric-sql/pglite-socket": "0.2.11",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "drizzle-kit": "0.31.10",
+    "jose": "^6.2.13",
+    "json-rpc-2.0": "1.7.1",
+    "raw-body": "3.0.2",
+    "react-server-dom-webpack": "19.2.6",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vinext": "1.0.0-beta.5",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0",
+    "zod": "^3.25.76"
+  },
+  "type": "module",
+  "overrides": {
+    "miniflare": {
+      "sharp": "0.35.4"
+    }
+  }
+}

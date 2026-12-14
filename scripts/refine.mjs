@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+let ui=fs.readFileSync('app/ui.tsx','utf8');
+ui=ui.replace('const held=data.reservations.filter',"const openReturns=data.returns.filter(r=>['pending','not_expected'].includes(r.status));const held=data.reservations.filter");
+ui=ui.replace('async function load()',"const available=current.filter(i=>i.destination==='store').reduce((a,i)=>a+unitWeight(i)*(i.quantity-i.reserved),0);async function load()");
+ui=ui.replace('format(total-reserved)','format(available)').replace('current.reduce((a,i)=>a+i.quantity-i.reserved,0)',"current.filter(i=>i.destination==='store').reduce((a,i)=>a+i.quantity-i.reserved,0)");
+ui=ui.replace("disabled={i.quantity-i.reserved<1}","disabled={i.quantity-i.reserved<1||i.destination!=='store'}");
+ui=ui.replace("payload.action={entry:'entry',reserve:'reserve',cut:'cut',return:'receive_return',none:'no_return',ship:'ship'}[type as string]","payload.action=({entry:'entry',reserve:'reserve',cut:'cut',return:'receive_return',none:'no_return',ship:'ship'} as Record<string,string>)[type]");
+ui=ui.replace("{{entry:'Registrar entrada de material'","{({entry:'Registrar entrada de material'").replace("detail:'Ficha do material'}[modal.type as string]}","detail:'Ficha do material'} as Record<string,string>)[modal.type]}");
+ui=ui.replace('!pending.length?<Empty','!openReturns.length?<Empty').replace('pending.map(r=>','openReturns.map(r=>');
+ui=ui.replace("<strong>{i.quantity-i.reserved}</strong> disponíveis","<strong>{i.destination==='store'?i.quantity-i.reserved:0}</strong> disponíveis");
+ui=ui.replace("const content='\\uFEFF'+rows.map(r=>r.map(v=>'\"'+String(v??'').replace(/\"/g,'\"\"')+'\"')","const safe=(v:any)=>/^[=+@\\-\\t\\r]/.test(String(v??''))?\"'\"+String(v):String(v??'');const content='\\uFEFF'+rows.map(r=>r.map(v=>'\"'+safe(v).replace(/\"/g,'\"\"')+'\"')");
+fs.writeFileSync('app/ui.tsx',ui);
+let api=fs.readFileSync('app/api/inventory/route.ts','utf8');api=api.replace("it.status!=='stored'||it.quantity-it.reserved<q","it.status!=='stored'||it.destination!=='store'||it.quantity-it.reserved<q");fs.writeFileSync('app/api/inventory/route.ts',api);
+fs.appendFileSync('app/globals.css','\n.field{font-size:12px}.primary,.secondary{min-height:42px}.metric>div span{font-size:11px}.metric p{font-size:10px}td{font-size:12px}td small{font-size:10px}@media(max-width:800px){.modal input,.modal select{font-size:16px}.primary,.secondary{min-height:44px}.field{font-size:12px}}\n');

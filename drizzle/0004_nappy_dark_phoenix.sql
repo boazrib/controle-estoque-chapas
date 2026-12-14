@@ -1,0 +1,1 @@
+ALTER TABLE `reservations` ADD `production_orders` text;

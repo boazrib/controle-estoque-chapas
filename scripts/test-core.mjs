@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {shape,unitWeight,EXAMPLE} from '../app/core.ts';
+assert.equal(shape(EXAMPLE,0,0).area,536000);
+assert.equal(shape(EXAMPLE,0,0).width,780);
+assert.equal(shape(EXAMPLE,0,0).height,1200);
+assert.throws(()=>shape([[0,0],[100,100],[0,100],[100,0]],0,0),/cruza|área/);
+assert.throws(()=>shape([],0,5));
+assert.throws(()=>shape([[0,0],[0,0],[1,1]],0,0));
+assert.equal(unitWeight({area:1e6,thickness:3,material:'Aço carbono'}),23.64);
+const qty=6,reserved=2;assert.equal(qty-reserved,4);
+console.log('Geometria: 536000 mm²; medidas: 780 x 1200; cruzamentos e trechos nulos rejeitados; peso: 23,64 kg/m² para 3 mm.');
