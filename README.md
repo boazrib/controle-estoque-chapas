@@ -1,8 +1,26 @@
 # Controle de Estoque de Chapas
 
+> **Ganho na prática:** achar uma chapa no estoque levava cerca de **1 hora**; hoje leva cerca de **10 minutos**. O sistema resolveu a localização da matéria-prima e tem um campo para desenhar a chapa (retalho).
+
 Sistema web para controlar o estoque de chapas metálicas e retalhos em uma empresa de corte a laser: da chegada da chapa até o corte, a sobra e a devolução ao cliente, com rastreabilidade de cada movimento.
 
 > Projeto de portfólio. Os dados de exemplo são fictícios e nenhuma senha ou chave real faz parte do repositório: tudo que é sigiloso é lido de variáveis de ambiente.
+
+## Telas
+
+Capturas do modo de demonstração (dados 100% fictícios, gerados por `scripts/demo/gerar-dados.mjs`).
+
+**Estoque:** planilha rastreável de chapas e retalhos, com filtros por coluna, busca e exportação.
+
+![Tela de estoque de materiais](docs/img/estoque.png)
+
+**Recebimento:** entrada de material com cliente, nota fiscal, liga, espessura, medidas e gaveta; área e peso são calculados na hora. O botão "Desenhar" permite informar um retalho com contorno.
+
+![Formulário de recebimento de material](docs/img/recebimento.png)
+
+**Etiqueta:** etiqueta com código de barras do registro, pronta para imprimir pelo navegador.
+
+![Etiqueta do material com código de barras](docs/img/etiqueta.png)
 
 ## O que o sistema faz
 
